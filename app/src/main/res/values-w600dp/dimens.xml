@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tablets, foldables (unfolded) and landscape phones: keep content readable. -->
+    <dimen name="content_h_padding">64dp</dimen>
+    <dimen name="list_h_padding">48dp</dimen>
+</resources>

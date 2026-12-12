@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fixed palette (light). Used on Android 5-11 and when dynamic colour is off. -->
+    <color name="m_primary">#FF5B4FC4</color>
+    <color name="m_on_primary">#FFFFFFFF</color>
+    <color name="m_primary_container">#FFE4DFFF</color>
+    <color name="m_on_primary_container">#FF16006B</color>
+    <color name="m_background">#FFFCF8FF</color>
+    <color name="m_surface">#FFFFFFFF</color>
+    <color name="m_surface_variant">#FFE8E4F2</color>
+    <color name="m_on_surface">#FF1C1B22</color>
+    <color name="m_on_surface_variant">#FF48464F</color>
+    <color name="m_outline">#FF79767F</color>
+    <color name="m_record">#FFD32F2F</color>
+    <color name="m_on_record">#FFFFFFFF</color>
+    <color name="m_warning_container">#FFFFE5B4</color>
+    <color name="m_on_warning_container">#FF3D2800</color>
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="scrim">#99000000</color>
+    <color name="icon_background">#FF1E1A3A</color>
+</resources>

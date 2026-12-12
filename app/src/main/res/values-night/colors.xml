@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fixed palette (dark). -->
+    <color name="m_primary">#FFC7BFFF</color>
+    <color name="m_on_primary">#FF2A1A8F</color>
+    <color name="m_primary_container">#FF4335AA</color>
+    <color name="m_on_primary_container">#FFE4DFFF</color>
+    <color name="m_background">#FF131218</color>
+    <color name="m_surface">#FF1C1B22</color>
+    <color name="m_surface_variant">#FF2E2C36</color>
+    <color name="m_on_surface">#FFE6E1EA</color>
+    <color name="m_on_surface_variant">#FFC9C5D0</color>
+    <color name="m_outline">#FF938F99</color>
+    <color name="m_record">#FFFF6B6B</color>
+    <color name="m_on_record">#FF3B0000</color>
+    <color name="m_warning_container">#FF5A4100</color>
+    <color name="m_on_warning_container">#FFFFDFA6</color>
+</resources>

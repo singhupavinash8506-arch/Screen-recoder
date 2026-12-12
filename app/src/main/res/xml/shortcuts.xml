@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Launcher shortcuts. They open our own MainActivity only. "Record" does NOT start recording:
+  it opens the main screen and highlights the Record button, which the user must tap, and
+  then the system consent dialog still appears (security rule: user tap + fresh consent).
+-->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:targetApi="25">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_record"
+        android:shortcutId="record"
+        android:shortcutLongLabel="@string/shortcut_record_long"
+        android:shortcutShortLabel="@string/shortcut_record_short">
+        <intent
+            android:action="com.master.screenrecorder.action.SHORTCUT_RECORD"
+            android:targetClass="com.master.screenrecorder.ui.MainActivity"
+            android:targetPackage="com.master.screenrecorder" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_library"
+        android:shortcutId="library"
+        android:shortcutLongLabel="@string/shortcut_library_long"
+        android:shortcutShortLabel="@string/shortcut_library_short">
+        <intent
+            android:action="com.master.screenrecorder.action.SHORTCUT_LIBRARY"
+            android:targetClass="com.master.screenrecorder.ui.MainActivity"
+            android:targetPackage="com.master.screenrecorder" />
+    </shortcut>
+</shortcuts>

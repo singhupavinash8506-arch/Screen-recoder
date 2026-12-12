@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 colour roles, implemented with the framework only (no Material library). -->
+    <attr name="appPrimary" format="color" />
+    <attr name="appOnPrimary" format="color" />
+    <attr name="appPrimaryContainer" format="color" />
+    <attr name="appOnPrimaryContainer" format="color" />
+    <attr name="appBackground" format="color" />
+    <attr name="appSurface" format="color" />
+    <attr name="appSurfaceVariant" format="color" />
+    <attr name="appOnSurface" format="color" />
+    <attr name="appOnSurfaceVariant" format="color" />
+    <attr name="appOutline" format="color" />
+    <attr name="appRecord" format="color" />
+    <attr name="appOnRecord" format="color" />
+    <attr name="appWarningContainer" format="color" />
+    <attr name="appOnWarningContainer" format="color" />
+</resources>

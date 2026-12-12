@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material You: system palette roles. Selected at runtime when dynamic colour is on. -->
+    <style name="Theme.App.Dynamic" parent="Theme.App">
+        <item name="appPrimary">@color/d_primary</item>
+        <item name="appOnPrimary">@color/d_on_primary</item>
+        <item name="appPrimaryContainer">@color/d_primary_container</item>
+        <item name="appOnPrimaryContainer">@color/d_on_primary_container</item>
+        <item name="appBackground">@color/d_background</item>
+        <item name="appSurface">@color/d_surface</item>
+        <item name="appSurfaceVariant">@color/d_surface_variant</item>
+        <item name="appOnSurface">@color/d_on_surface</item>
+        <item name="appOnSurfaceVariant">@color/d_on_surface_variant</item>
+        <item name="appOutline">@color/d_outline</item>
+        <item name="android:colorPrimary">@color/d_primary</item>
+        <item name="android:colorAccent">@color/d_primary</item>
+        <item name="android:colorControlActivated">@color/d_primary</item>
+        <item name="android:windowBackground">@color/d_background</item>
+        <item name="android:textColorPrimary">@color/d_on_surface</item>
+        <item name="android:textColorSecondary">@color/d_on_surface_variant</item>
+        <item name="android:alertDialogTheme">@style/Theme.App.Dialog.Dynamic</item>
+    </style>
+
+    <style name="Theme.App.Dialog.Dynamic" parent="Theme.App.Dialog">
+        <item name="android:colorAccent">@color/d_primary</item>
+        <item name="android:colorControlActivated">@color/d_primary</item>
+    </style>
+</resources>

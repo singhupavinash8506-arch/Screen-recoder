@@ -1,0 +1,18 @@
+.gradle/
+.kotlin/
+build/
+/local.properties
+/captures
+.idea/
+*.iml
+.DS_Store
+
+# Signing material must never be committed (SECURITY.md, rule 10).
+*.jks
+*.keystore
+*.p12
+*.pem
+*.der
+keystore.properties
+signing.properties
+/dist/

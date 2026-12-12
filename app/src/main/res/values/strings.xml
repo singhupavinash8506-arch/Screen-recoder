@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- All user-facing text lives here so the app can be translated (e.g. values-hi for Hindi). -->
+<resources>
+    <string name="app_name">Master Screen Recorder</string>
+
+    <!-- Main screen -->
+    <string name="status_ready">Ready to record</string>
+    <string name="status_starting">Starting…</string>
+    <string name="status_starting_detail">Recording starts after the countdown</string>
+    <string name="status_paused">%1$s · Paused</string>
+    <string name="status_recording_detail">Recording. Stop here, in the notification or with the floating controls.</string>
+    <string name="status_saving">Saving…</string>
+    <string name="quick_settings">Quick settings</string>
+    <string name="recent">Recent</string>
+    <string name="see_all">See all</string>
+    <string name="recent_empty">No recordings yet. Tap the red button to start.</string>
+    <string name="config_summary">%1$d × %2$d · %3$d fps · %4$s · %5$s</string>
+    <string name="estimate">About %1$s per minute · space for about %2$s</string>
+    <string name="time_h_m">%1$d h %2$d min</string>
+    <string name="time_m">%1$d min</string>
+    <string name="label_image">Image</string>
+    <string name="notice_protected_title">Protected apps</string>
+    <string name="notice_protected">Apps that protect their screen (banking, payments, DRM video) appear black in recordings. That is Android protecting you and cannot be bypassed.</string>
+    <string name="notice_law_title">Recording laws</string>
+    <string name="notice_law">Recording other people, or calls, may be restricted where you live. Phone-call audio is never recorded.</string>
+    <string name="notice_offline">Offline: this app has no internet access. Nothing is uploaded or tracked.</string>
+    <string name="banner_notifications_off">Notifications are off, so the recording notification and its Stop button stay hidden. You can still stop from this screen, the floating controls or the system screen-capture indicator. Tap to turn notifications on.</string>
+    <string name="banner_legacy_storage">On Android 9 and older, recordings are kept privately inside this app. Open a recording and use Export to save a copy to your files.</string>
+    <string name="shortcut_hint">Tap Record to start. Android will ask for permission first.</string>
+
+    <!-- Quick toggles and pickers -->
+    <string name="audio_none">No audio</string>
+    <string name="audio_mic">Microphone</string>
+    <string name="audio_internal">Internal audio</string>
+    <string name="internal_audio_note">Records sound from apps and games (Android 10+). Some apps block it, and phone calls are never captured. Android asks for the microphone permission because it treats any audio capture that way.</string>
+    <string name="res_auto">Auto</string>
+    <string name="res_p">%1$dp</string>
+    <string name="off">Off</string>
+    <string name="seconds_short">%1$d s</string>
+    <string name="minutes">%1$d min</string>
+    <string name="pick_audio">Audio</string>
+    <string name="pick_resolution">Resolution</string>
+    <string name="pick_countdown">Countdown</string>
+    <string name="mic_denied">Microphone permission denied. Recording without audio.</string>
+    <string name="thermal_title">Phone is hot</string>
+    <string name="thermal_message">Your phone is running hot. Light mode (720p, 30 fps) records with less heat and battery use.</string>
+    <string name="use_light_mode">Use Light mode</string>
+    <string name="record_anyway">Record anyway</string>
+    <string name="consent_denied">Screen capture was not allowed. Nothing was recorded.</string>
+
+    <!-- Accessibility labels -->
+    <string name="cd_library">Recordings</string>
+    <string name="cd_settings">Settings</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_record_start">Start recording</string>
+    <string name="cd_record_stop">Stop recording</string>
+    <string name="cd_chip_audio">Audio: %1$s. Change</string>
+    <string name="cd_chip_resolution">Resolution: %1$s. Change</string>
+    <string name="cd_chip_countdown">Countdown: %1$s. Change</string>
+    <string name="cd_open_video">Play %1$s</string>
+    <string name="cd_open_image">View %1$s</string>
+    <string name="cd_video">Video</string>
+    <string name="cd_seek">Playback position</string>
+    <string name="cd_speed">Playback speed</string>
+    <string name="cd_fullscreen">Full screen</string>
+    <string name="state_on">on</string>
+    <string name="state_off">off</string>
+    <string name="state_selected">selected</string>
+
+    <!-- Actions -->
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_play">Play</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_screenshot">Screenshot</string>
+    <string name="bubble_desc">Recording controls</string>
+
+    <!-- Notifications -->
+    <string name="channel_recording">Recording in progress</string>
+    <string name="channel_recording_desc">Always shown while the screen is being recorded, with Pause and Stop.</string>
+    <string name="channel_results">Saved recordings</string>
+    <string name="channel_results_desc">Tells you when a recording was saved or could not be saved.</string>
+    <string name="notif_public">Screen recording in progress</string>
+    <string name="notif_recording">Screen recording in progress</string>
+    <string name="notif_paused">Screen recording paused</string>
+    <string name="notif_starting">Screen recording is starting</string>
+    <string name="notif_starting_text">Recording begins after the countdown.</string>
+    <string name="notif_stopping">Saving the recording…</string>
+    <string name="notif_details">%1$d × %2$d · %3$d fps · %4$s</string>
+    <string name="notif_audio_on">audio on</string>
+    <string name="notif_audio_off">no audio</string>
+
+    <!-- Results and notes -->
+    <string name="result_saved">Recording saved.</string>
+    <string name="result_not_saved">Recording not saved (too short or failed).</string>
+    <string name="result_screenshot">Screenshot saved.</string>
+    <string name="note_stopped_user">Stopped.</string>
+    <string name="note_stopped_timer">Stopped by the auto-stop timer.</string>
+    <string name="note_stopped_storage">Stopped because storage is almost full.</string>
+    <string name="note_stopped_battery">Stopped because the battery is low.</string>
+    <string name="note_stopped_thermal">Stopped because the phone is overheating.</string>
+    <string name="note_stopped_shake">Stopped by shaking the phone.</string>
+    <string name="note_stopped_call">Stopped because a call started (calls are never recorded).</string>
+    <string name="note_stopped_system">Screen capture was ended by Android (screen lock, the system Stop button, or another app).</string>
+    <string name="note_cancelled">Recording cancelled.</string>
+    <string name="note_paused_user">Paused.</string>
+    <string name="note_paused_lock">Paused because the screen locked.</string>
+    <string name="note_paused_call">Paused during a call. Calls are never recorded.</string>
+    <string name="note_thermal">Phone is getting hot. Consider stopping or using Light mode next time.</string>
+    <string name="note_content_hidden">The app you are recording is hidden, so the video shows black.</string>
+    <string name="note_hevc_fallback">H.265 is not available on this phone. Using H.264.</string>
+
+    <!-- Errors (plain language) -->
+    <string name="err_storage_low_title">Not enough space</string>
+    <string name="err_storage_low">At least 200 MB of free space is needed to start recording. Free up some space and try again.</string>
+    <string name="err_battery_low">Battery is too low to start recording. Charge your phone or turn off \"Stop when battery is low\".</string>
+    <string name="err_no_encoder">This phone has no video encoder that can record the screen.</string>
+    <string name="err_no_capture">Screen capture is not available on this device.</string>
+    <string name="err_projection">Screen capture could not start. Another app may be using it.</string>
+    <string name="err_foreground">Android did not allow the recorder to start. Please try again from the app.</string>
+    <string name="err_start">The recorder could not start. Try a lower resolution or Light mode.</string>
+    <string name="err_recorder">The recorder stopped unexpectedly.</string>
+    <string name="err_in_call">Recording with audio is not available during a call.</string>
+    <string name="err_resume_call">Can\'t resume a recording with audio during a call.</string>
+    <string name="err_screenshot">Screenshot failed.</string>
+    <string name="err_obscured">Another app is drawing over this screen, so the tap was ignored for your safety. Close that app\'s overlay and try again.</string>
+
+    <!-- Library and player -->
+    <string name="library">Recordings</string>
+    <string name="library_empty">No recordings yet.</string>
+    <string name="item_meta">%1$s · %2$s</string>
+    <string name="share">Share</string>
+    <string name="export">Export</string>
+    <string name="delete">Delete</string>
+    <string name="rename">Rename</string>
+    <string name="rename_hint">New name</string>
+    <string name="save">Save</string>
+    <string name="trim">Trim</string>
+    <string name="delete_one">Delete \"%1$s\"? This cannot be undone.</string>
+    <string name="delete_failed">Some items could not be deleted.</string>
+    <string name="rename_failed">Could not rename. Try a different name.</string>
+    <string name="share_legacy_hint">On Android 9 and older, use Export to save a copy, then share it from your files app.</string>
+    <string name="no_share_target">No app can receive this file.</string>
+    <string name="export_unavailable">The system file picker is not available.</string>
+    <string name="export_done">Exported.</string>
+    <string name="export_failed">Export failed.</string>
+    <string name="play_error">This file cannot be played.</string>
+    <string name="time_of">%1$s / %2$s</string>
+    <string name="speed_1x">1×</string>
+    <string name="speed_x">%1$s×</string>
+
+    <!-- Trim -->
+    <string name="trim_start">Start</string>
+    <string name="trim_end">End</string>
+    <string name="trim_start_value">Start: %1$s</string>
+    <string name="trim_end_value">End: %1$s</string>
+    <string name="trim_note">Lossless: no quality loss. The cut starts at the nearest key frame before the start point. The original is kept.</string>
+    <string name="trim_save">Save copy</string>
+    <string name="trim_progress">Saving… %1$d%%</string>
+    <string name="trim_done">Trimmed copy saved.</string>
+    <string name="trim_failed">Trim failed. The original is unchanged.</string>
+
+    <!-- Onboarding -->
+    <string name="ob1_title">Record your screen</string>
+    <string name="ob1_body">Tap the big red button and approve Android\'s screen-capture prompt. Recording starts after a short countdown. Stop any time from the notification, this app, or the floating controls.</string>
+    <string name="ob2_title">Permissions, only when needed</string>
+    <string name="ob2_body">• Notifications: show that recording is on and give you a Stop button.\n• Microphone: only if you turn on audio.\n• Display over other apps: only for the optional floating controls.\n\nNo storage, camera, location, contacts, phone or internet permission.</string>
+    <string name="ob3_title">Private and offline</string>
+    <string name="ob3_body">This app has no internet access. No accounts, ads or analytics. Recordings stay on this phone until you share them.\n\nApps that protect their screens record as black. Recording other people may be restricted by law where you live.</string>
+    <string name="skip">Skip</string>
+    <string name="back">Back</string>
+    <string name="next">Next</string>
+    <string name="get_started">Get started</string>
+
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <string name="sec_video">Video</string>
+    <string name="sec_audio">Audio</string>
+    <string name="sec_controls">Controls</string>
+    <string name="sec_storage">Storage</string>
+    <string name="sec_appearance">Appearance</string>
+    <string name="sec_safety">Safety</string>
+    <string name="sec_about">About</string>
+    <string name="set_resolution">Resolution</string>
+    <string name="set_fps">Frame rate</string>
+    <string name="fps_value">%1$d fps</string>
+    <string name="set_bitrate">Bitrate</string>
+    <string name="bitrate_auto">Auto (smart default)</string>
+    <string name="mbps">%1$d Mbps</string>
+    <string name="set_codec">Video codec</string>
+    <string name="codec_h264">H.264 (most compatible)</string>
+    <string name="codec_hevc">H.265 / HEVC (smaller files)</string>
+    <string name="codec_hevc_unsupported">H.264. H.265 is not supported on this phone.</string>
+    <string name="set_orientation">Orientation</string>
+    <string name="orient_auto">Auto (as held when recording starts)</string>
+    <string name="orient_portrait">Portrait</string>
+    <string name="orient_landscape">Landscape</string>
+    <string name="set_light_mode">Light mode preset</string>
+    <string name="light_mode_summary">720p, 30 fps, 4 Mbps, H.264. For older or weaker phones.</string>
+    <string name="light_mode_on">On (720p, 30 fps, 4 Mbps).</string>
+    <string name="light_mode_applied">Light mode applied.</string>
+    <string name="set_audio">Audio source</string>
+    <string name="audio_info_title">About audio</string>
+    <string name="audio_info">Off by default. Internal audio (apps and games) needs Android 10+, and some apps block it. Phone calls are never recorded; recording pauses during a call.</string>
+    <string name="audio_info_old">Off by default. Internal audio needs Android 10 or newer. Phone calls are never recorded.</string>
+    <string name="set_countdown">Countdown</string>
+    <string name="set_bubble">Floating controls</string>
+    <string name="set_bubble_summary">A small draggable button with Pause, Stop and Screenshot while recording. Needs \"Display over other apps\".</string>
+    <string name="set_bubble_hide">Hide floating controls from the video</string>
+    <string name="set_bubble_hide_summary">Android leaves the controls out of the captured frames. They appear as a small black area in the video instead.</string>
+    <string name="overlay_unavailable">This phone has no \"Display over other apps\" setting.</string>
+    <string name="set_shake">Shake to stop</string>
+    <string name="set_shake_summary">Shake the phone firmly twice to stop recording.</string>
+    <string name="set_shake_sens">Shake sensitivity</string>
+    <string name="sens_low">Low (firm shake)</string>
+    <string name="sens_medium">Medium</string>
+    <string name="sens_high">High (light shake)</string>
+    <string name="set_auto_stop">Auto-stop timer</string>
+    <string name="set_low_battery">Stop when battery is low</string>
+    <string name="set_low_battery_summary">Stops and saves at %1$d%% battery when not charging.</string>
+    <string name="set_pause_lock">Pause when screen locks</string>
+    <string name="set_pause_lock_summary">Pauses instead of recording a black screen. Android 15 and newer end the capture on lock.</string>
+    <string name="set_tile">Quick Settings tile</string>
+    <string name="set_tile_summary">Not included. A tile must be a second component that other parts of the system can call, and the security rules allow only one. Use the launcher shortcut (long-press the app icon) instead.</string>
+    <string name="set_location">Save location</string>
+    <string name="location_mediastore">Movies/ScreenRec and Pictures/ScreenRec, visible in your gallery. No storage permission is used.</string>
+    <string name="location_private">Private app storage (Android 9 and older). Other apps cannot read it. Use Export to save a copy.</string>
+    <string name="set_naming">File names</string>
+    <string name="naming_summary">ScreenRec_date_time.mp4 and Screenshot_date_time.png</string>
+    <string name="set_cleanup">Clean up unfinished files</string>
+    <string name="set_cleanup_summary">Removes partial files left by a crash. Also runs automatically when the app opens.</string>
+    <string name="set_theme">Theme</string>
+    <string name="theme_system">Follow system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="set_dynamic">Dynamic colour</string>
+    <string name="set_dynamic_summary">Use colours from your wallpaper (Material You).</string>
+    <string name="set_black">True black in dark theme</string>
+    <string name="set_black_summary">Pure black background for OLED screens.</string>
+    <string name="set_language">Language</string>
+    <string name="language_summary">English. All text is ready for translation.</string>
+    <string name="set_lock">Lock library screens</string>
+    <string name="set_lock_summary">Blocks screenshots of the recordings list and player, and blanks them in the recent-apps view.</string>
+    <string name="about_version">Version</string>
+    <string name="about_cert">Signing certificate SHA-256</string>
+    <string name="about_apk_hash">APK SHA-256</string>
+    <string name="about_apk_hash_tap">Tap to calculate</string>
+    <string name="about_verify">Verify your copy</string>
+    <string name="about_verify_summary">Compare these values with the ones published next to the official download. If they differ, uninstall this copy: it was not built by us.</string>
+    <string name="about_privacy">Privacy statement</string>
+    <string name="privacy_statement">This app works fully offline and has no internet permission. It collects no data, shows no ads and contains no analytics or crash-reporting code. Recording starts only when you tap Record and approve Android\'s prompt, and a notification is shown the whole time.</string>
+    <string name="about_battery_help">Recording stops by itself?</string>
+    <string name="about_battery_help_summary">Battery settings help for Xiaomi, Oppo, Vivo, Realme, Samsung and Huawei phones.</string>
+    <string name="about_onboarding">Show the introduction again</string>
+    <string name="about_onboarding_summary">What the app does, its permissions and its privacy promise.</string>
+    <string name="about_oss">Open-source notice</string>
+    <string name="oss_notice">Built only with the Android framework and the Kotlin standard library (Apache License 2.0). No third-party libraries.</string>
+    <string name="computing">Calculating…</string>
+    <string name="unknown">Unknown</string>
+
+    <!-- Help -->
+    <string name="help_title">Battery and reliability</string>
+    <string name="help_intro">Some phone brands close apps in the background to save battery, which can end a long recording. These steps keep the recorder running. The app never asks for special battery or alarm permissions.</string>
+    <string name="help_steps_title">General steps</string>
+    <string name="help_steps">1. Open App info for Master Screen Recorder.\n2. Battery: choose \"Unrestricted\" or \"No restrictions\".\n3. If your phone has \"Autostart\" or \"Background activity\", allow background activity (autostart is not needed).\n4. Keep the app in recents while recording; some brands let you lock it there.</string>
+    <string name="help_brands_title">By brand</string>
+    <string name="help_brands">• Xiaomi / Redmi / POCO: App info › Battery saver › No restrictions.\n• Samsung: Settings › Battery › Background usage limits › Never sleeping apps.\n• Oppo / Realme: App info › Battery usage › Allow background activity.\n• Vivo: Settings › Battery › Background power consumption › Allow.\n• Huawei: Settings › Battery › App launch › Manage manually › Run in background.</string>
+    <string name="help_open_app_settings">Open App info</string>
+    <string name="help_open_battery">Open battery optimisation list</string>
+    <string name="help_errors_title">Common messages</string>
+    <string name="help_errors">\"Another app may be using screen capture\": close other recorders, casting or screen-sharing apps.\n\"No video encoder\": try Light mode or a lower resolution.\n\"Recording not saved\": the recording was shorter than about one second or the encoder failed.</string>
+    <string name="settings_unavailable">This settings screen is not available on your phone.</string>
+
+    <!-- Launcher shortcuts -->
+    <string name="shortcut_record_short">Record</string>
+    <string name="shortcut_record_long">Open recorder</string>
+    <string name="shortcut_library_short">Recordings</string>
+    <string name="shortcut_library_long">Open recordings</string>
+
+    <plurals name="selected_count">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <plurals name="delete_many">
+        <item quantity="one">Delete %1$d item? This cannot be undone.</item>
+        <item quantity="other">Delete %1$d items? This cannot be undone.</item>
+    </plurals>
+    <plurals name="cleanup_done">
+        <item quantity="one">Removed %1$d unfinished file.</item>
+        <item quantity="other">Removed %1$d unfinished files.</item>
+    </plurals>
+</resources>

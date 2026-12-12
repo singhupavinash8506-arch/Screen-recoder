@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="content_h_padding">180dp</dimen>
+    <dimen name="list_h_padding">160dp</dimen>
+</resources>

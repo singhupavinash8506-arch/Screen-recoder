@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Light or dark platform parent (values-night overrides this one style). -->
+    <style name="Base.Platform.App" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Base.Platform.Dialog" parent="android:Theme.Material.Light.Dialog.Alert" />
+
+    <style name="Base.Theme.App" parent="Base.Platform.App">
+        <item name="appPrimary">@color/m_primary</item>
+        <item name="appOnPrimary">@color/m_on_primary</item>
+        <item name="appPrimaryContainer">@color/m_primary_container</item>
+        <item name="appOnPrimaryContainer">@color/m_on_primary_container</item>
+        <item name="appBackground">@color/m_background</item>
+        <item name="appSurface">@color/m_surface</item>
+        <item name="appSurfaceVariant">@color/m_surface_variant</item>
+        <item name="appOnSurface">@color/m_on_surface</item>
+        <item name="appOnSurfaceVariant">@color/m_on_surface_variant</item>
+        <item name="appOutline">@color/m_outline</item>
+        <item name="appRecord">@color/m_record</item>
+        <item name="appOnRecord">@color/m_on_record</item>
+        <item name="appWarningContainer">@color/m_warning_container</item>
+        <item name="appOnWarningContainer">@color/m_on_warning_container</item>
+
+        <item name="android:colorPrimary">@color/m_primary</item>
+        <item name="android:colorAccent">@color/m_primary</item>
+        <item name="android:colorControlActivated">@color/m_primary</item>
+        <item name="android:windowBackground">@color/m_background</item>
+        <item name="android:textColorPrimary">@color/m_on_surface</item>
+        <item name="android:textColorSecondary">@color/m_on_surface_variant</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:alertDialogTheme">@style/Theme.App.Dialog</item>
+    </style>
+
+    <style name="Theme.App" parent="Base.Theme.App" />
+
+    <!-- Same as Theme.App below Android 12; values-v31 swaps in the system palette. -->
+    <style name="Theme.App.Dynamic" parent="Theme.App" />
+
+    <!-- Applied on top of the dark theme when "True black" is on (OLED). -->
+    <style name="ThemeOverlay.App.Black" parent="">
+        <item name="appBackground">@color/black</item>
+        <item name="appSurface">#FF101012</item>
+        <item name="appSurfaceVariant">#FF1E1E22</item>
+        <item name="android:windowBackground">@color/black</item>
+    </style>
+
+    <style name="Theme.App.Dialog" parent="Base.Platform.Dialog">
+        <item name="android:colorAccent">@color/m_primary</item>
+        <item name="android:colorControlActivated">@color/m_primary</item>
+    </style>
+    <style name="Theme.App.Dialog.Dynamic" parent="Theme.App.Dialog" />
+
+    <!-- Invisible trampoline used only to collapse the notification shade before a screenshot. -->
+    <style name="Theme.App.Transparent" parent="android:Theme.NoDisplay" />
+
+    <!-- Text styles -->
+    <style name="Text" parent="">
+        <item name="android:textColor">?attr/appOnSurface</item>
+    </style>
+    <style name="Text.Headline">
+        <item name="android:textSize">28sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+    <style name="Text.Title">
+        <item name="android:textSize">22sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+    <style name="Text.TitleSmall">
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="Text.Body">
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="Text.BodySmall">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">?attr/appOnSurfaceVariant</item>
+    </style>
+    <style name="Text.Label">
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="Text.Caption">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">?attr/appOnSurfaceVariant</item>
+    </style>
+
+    <!-- Components -->
+    <style name="Widget.App.IconButton" parent="">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:background">@drawable/bg_icon_button</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:tint">?attr/appOnSurface</item>
+    </style>
+    <style name="Widget.App.Button" parent="">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">88dp</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingEnd">24dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_button_filled</item>
+        <item name="android:textColor">?attr/appOnPrimary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+    </style>
+    <style name="Widget.App.Button.Tonal">
+        <item name="android:background">@drawable/bg_button_tonal</item>
+        <item name="android:textColor">?attr/appOnPrimaryContainer</item>
+    </style>
+    <style name="Widget.App.Button.Text">
+        <item name="android:background">@drawable/bg_button_text</item>
+        <item name="android:textColor">?attr/appPrimary</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+    </style>
+    <style name="Widget.App.Chip" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:drawablePadding">8dp</item>
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:textColor">?attr/appOnSurface</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:maxLines">1</item>
+    </style>
+    <style name="Widget.App.SettingRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">64dp</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingEnd">24dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:background">@drawable/bg_row</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+    <style name="Widget.App.SectionHeader" parent="Text.Label">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingEnd">24dp</item>
+        <item name="android:paddingTop">24dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:textColor">?attr/appPrimary</item>
+        <item name="android:accessibilityHeading" tools:targetApi="28">true</item>
+    </style>
+</resources>
