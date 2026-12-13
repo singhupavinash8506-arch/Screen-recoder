@@ -64,7 +64,11 @@ class SettingsActivity : BaseActivity() {
 
         // ---- Video
         header(R.string.sec_video)
-        choice(R.string.set_resolution, Ui.resolutionLabel(this, settings.resolution), idle) {
+        // A preset larger than this screen falls back to the native size; say so.
+        val resOpt = settings.resolution
+        val resUsable = c == null || resOpt == 0 || c.sizeFor(resOpt, false, hevc()) != null
+        val resLabel = if (resUsable) Ui.resolutionLabel(this, resOpt) else getString(R.string.res_auto)
+        choice(R.string.set_resolution, resLabel, idle) {
             val opts = c?.supportedResolutions(hevc())?.takeIf { it.isNotEmpty() } ?: listOf(720, 480)
             Ui.choose(this, R.string.set_resolution, opts, settings.resolution, { Ui.resolutionLabel(this, it) }) {
                 settings.resolution = it

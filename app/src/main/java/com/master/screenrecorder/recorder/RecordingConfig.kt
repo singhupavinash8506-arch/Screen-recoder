@@ -42,6 +42,7 @@ data class RecordingConfig(
                 ?: caps.sizeFor(1080, landscape, hevc)
                 ?: caps.sizeFor(720, landscape, hevc)
                 ?: caps.sizeFor(480, landscape, hevc)
+                ?: caps.sizeFor(0, landscape, hevc) // small screens: native size, never upscaled
                 ?: return null
             val fps = if (caps.supportsFps(size, s.fps, hevc)) s.fps else 30
             val bitrate = if (s.bitrateMbps == 0) {

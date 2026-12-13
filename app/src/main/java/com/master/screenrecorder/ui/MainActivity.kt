@@ -68,11 +68,24 @@ class MainActivity : BaseActivity() {
 
     private val listener: (RecorderState.Snapshot) -> Unit = { render(it) }
 
+    /** Updates the elapsed time. Runs only while a recording is active (no idle redraws). */
     private val ticker = object : Runnable {
         override fun run() {
-            renderTime(RecorderState.current)
-            Ui.main.postDelayed(this, 500L)
+            val s = RecorderState.current
+            renderTime(s)
+            if (s.phase == Phase.RECORDING && !s.paused) Ui.main.postDelayed(this, 500L)
         }
+    }
+
+    private fun updateTicker(s: RecorderState.Snapshot) {
+        Ui.main.removeCallbacks(ticker)
+        if (started && s.phase == Phase.RECORDING && !s.paused) Ui.main.postDelayed(ticker, 500L)
+    }
+
+    private var started = false
+
+    private fun TextView.setIfChanged(t: CharSequence) {
+        if (text.toString() != t.toString()) text = t
     }
 
     private val countdownTick = object : Runnable {
@@ -171,8 +184,8 @@ class MainActivity : BaseActivity() {
     override fun onStart() {
         super.onStart()
         lastEventId = RecorderState.current.eventId
+        started = true
         RecorderState.observe(listener)
-        Ui.main.post(ticker)
         refreshChips()
         refreshRecent()
     }
@@ -183,6 +196,7 @@ class MainActivity : BaseActivity() {
     }
 
     override fun onStop() {
+        started = false
         RecorderState.unobserve(listener)
         Ui.main.removeCallbacks(ticker)
         Ui.main.removeCallbacks(countdownTick)
@@ -321,6 +335,7 @@ class MainActivity : BaseActivity() {
             Ui.main.removeCallbacks(countdownTick)
         }
         renderTime(s)
+        updateTicker(s)
 
         if (s.phase != lastPhase) {
             if (s.phase == Phase.RECORDING || (s.phase == Phase.IDLE && lastPhase != Phase.STARTING)) Compat.hapticConfirm(record)
@@ -347,21 +362,21 @@ class MainActivity : BaseActivity() {
     private fun renderTime(s: RecorderState.Snapshot) {
         when (s.phase) {
             Phase.IDLE -> {
-                status.setText(R.string.status_ready)
-                statusDetail.text = configSummary ?: ""
+                status.setIfChanged(getString(R.string.status_ready))
+                statusDetail.setIfChanged(configSummary ?: "")
             }
             Phase.STARTING -> {
-                status.setText(R.string.status_starting)
-                statusDetail.setText(R.string.status_starting_detail)
+                status.setIfChanged(getString(R.string.status_starting))
+                statusDetail.setIfChanged(getString(R.string.status_starting_detail))
             }
             Phase.RECORDING -> {
                 val t = Ui.duration(s.elapsedMs())
-                status.text = if (s.paused) getString(R.string.status_paused, t) else t
-                statusDetail.text = if (s.noteRes != 0) getString(s.noteRes) else getString(R.string.status_recording_detail)
+                status.setIfChanged(if (s.paused) getString(R.string.status_paused, t) else t)
+                statusDetail.setIfChanged(if (s.noteRes != 0) getString(s.noteRes) else getString(R.string.status_recording_detail))
             }
             Phase.STOPPING -> {
-                status.setText(R.string.status_saving)
-                statusDetail.text = ""
+                status.setIfChanged(getString(R.string.status_saving))
+                statusDetail.setIfChanged("")
             }
         }
     }
@@ -439,6 +454,12 @@ class MainActivity : BaseActivity() {
                     R.string.config_summary, cfg.width, cfg.height, cfg.fps,
                     if (cfg.hevc) "H.265" else "H.264", Ui.audioLabel(this, cfg.audio)
                 )
+                // The chosen preset may be larger than this screen; show what will really be used.
+                val opt = s.resolution
+                if (opt != 0 && minOf(cfg.width, cfg.height) < opt * 0.9) {
+                    chipRes.text = getString(R.string.res_auto)
+                    chipRes.contentDescription = getString(R.string.cd_chip_resolution, chipRes.text)
+                }
                 val perMin = RecordingConfig.bytesPerMinute(cfg.bitrate, cfg.withAudio)
                 val usable = (r.second - Storage.MIN_FREE_DURING).coerceAtLeast(0)
                 val minutes = if (perMin > 0) usable / perMin else 0

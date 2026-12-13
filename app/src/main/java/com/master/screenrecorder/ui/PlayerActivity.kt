@@ -40,16 +40,18 @@ class PlayerActivity : BaseActivity() {
     private var userSeeking = false
 
     private val hideControls = Runnable { if (video.isPlaying) setControls(false) }
+    /** Updates the seek bar only while the controls are visible and the video plays. */
     private val progress = object : Runnable {
         override fun run() {
-            if (!userSeeking && item.isVideo) {
+            if (!controlsShown || !item.isVideo) return
+            if (!userSeeking) {
                 val pos = video.currentPosition
                 val dur = video.duration.coerceAtLeast(0)
                 seek.max = dur
                 seek.progress = pos
                 time.text = getString(R.string.time_of, Ui.duration(pos.toLong()), Ui.duration(dur.toLong()))
             }
-            Ui.main.postDelayed(this, 250L)
+            if (video.isPlaying || userSeeking) Ui.main.postDelayed(this, 250L)
         }
     }
 
@@ -141,6 +143,7 @@ class PlayerActivity : BaseActivity() {
 
             override fun onStartTrackingTouch(sb: SeekBar) {
                 userSeeking = true
+                kickProgress()
                 Ui.main.removeCallbacks(hideControls)
             }
 
@@ -193,7 +196,13 @@ class PlayerActivity : BaseActivity() {
         }
     }
 
+    private fun kickProgress() {
+        Ui.main.removeCallbacks(progress)
+        if (::item.isInitialized && item.isVideo && controlsShown) Ui.main.post(progress)
+    }
+
     private fun updatePlayButton() {
+        kickProgress()
         val playing = video.isPlaying
         playBtn.setImageResource(if (playing) R.drawable.ic_pause else R.drawable.ic_play)
         playBtn.contentDescription = getString(if (playing) R.string.action_pause else R.string.action_play)
@@ -214,6 +223,7 @@ class PlayerActivity : BaseActivity() {
             }
         }
         if (show) scheduleHide()
+        kickProgress()
     }
 
     private fun scheduleHide() {
@@ -226,7 +236,7 @@ class PlayerActivity : BaseActivity() {
 
     override fun onStart() {
         super.onStart()
-        if (::item.isInitialized && item.isVideo) Ui.main.post(progress)
+        kickProgress()
     }
 
     override fun onStop() {

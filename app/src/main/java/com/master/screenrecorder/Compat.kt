@@ -416,6 +416,9 @@ object Compat {
 
     @Suppress("DEPRECATION")
     fun edgeToEdge(window: Window, lightBars: Boolean) {
+        // Create the decor view first: on Android 11, Window.getInsetsController() throws an
+        // NPE inside PhoneWindow when it is called before the decor view exists.
+        window.decorView
         window.statusBarColor = 0x00000000
         window.navigationBarColor = if (Build.VERSION.SDK_INT >= 27) 0x00000000 else 0x66000000
         if (Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false
@@ -464,6 +467,7 @@ object Compat {
 
     @Suppress("DEPRECATION")
     fun setImmersive(window: Window, immersive: Boolean) {
+        window.decorView // see edgeToEdge(): decor must exist before getInsetsController()
         if (Build.VERSION.SDK_INT >= 30) {
             val c = window.insetsController ?: return
             if (immersive) {
